@@ -1,0 +1,15 @@
+name: Blue Odoo offline contract
+on:
+  pull_request:
+    paths:
+      - 'integrations/odoo/**'
+      - '.github/workflows/blue-odoo-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s integrations/odoo -v
